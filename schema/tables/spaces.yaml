@@ -1,0 +1,44 @@
+table: spaces
+columns:
+  - name: id
+    type: uuid
+    primary_key: true
+    default: gen_random_uuid()
+
+  - name: name
+    type: text
+    unique: true  
+
+  - name: slug  
+    type: text
+    unique: true
+
+  - name: user_id 
+    type: uuid
+    unique: true
+    nullable: false
+    references: 
+      table: users
+      column: id
+      on_delete: CASCADE  
+
+  - name: type
+    type: type  
+    default: "'PUBLIC'"  
+
+  - name: created_at
+    type: timestamptz
+    nullable: false
+    default: now()
+
+  - name: updated_at
+    type: timestamptz
+    nullable: false
+    default: now()
+
+triggers:
+  - name: trg_spaces_updated_at
+    timing: BEFORE
+    events: [UPDATE]
+    function: update_timestamp
+    for_each: ROW  

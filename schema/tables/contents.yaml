@@ -1,0 +1,35 @@
+table: contents
+columns: 
+  - name: id 
+    type: uuid
+    primary_key: true
+    default: gen_random_uuid()
+
+  - name: size
+    type: text
+    nullable: true
+
+  - name: visiability
+    type:  type
+    default: "'PUBLIC'"
+
+  - name: type
+    type: content_type
+
+  - name: text
+    type: text
+    nullable: true
+
+  - name: url 
+    type: text
+    nullable: true
+
+  - name: upload_id
+    type: uuid 
+    unique: true
+    nullable: true
+    references: 
+      table: uploads
+      column: id
+      on_delete: CASCADE         
+

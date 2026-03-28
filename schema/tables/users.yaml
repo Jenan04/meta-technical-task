@@ -1,0 +1,40 @@
+table: users
+columns: 
+  - name: id 
+    type: uuid
+    primary_key: true
+    default: gen_random_uuid()
+
+  - name: name
+    type: text 
+    nullable: false
+
+  - name: is_complete  
+    type: boolean 
+    default: false
+
+  - name: slug
+    type: text
+    unique: true \
+
+  - name: privateToken
+    type: uuid
+    default: gen_random_uuid()
+    unique: true
+
+  - name: created_at
+    type: timestamptz 
+    nullable: false
+    default: now()
+
+  - name: updated_at
+    type: timestamptz
+    nullable: false
+    default: now()
+    
+triggers:
+  - name: trg_users_updated_at
+    timing: BEFORE
+    events: [UPDATE]
+    function: update_timestamp
+    for_each: ROW      

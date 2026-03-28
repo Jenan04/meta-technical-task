@@ -1,0 +1,5 @@
+name: content_type
+values: 
+  - IMAGE
+  - FILE
+  - NOTE

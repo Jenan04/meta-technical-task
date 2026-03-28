@@ -1,0 +1,13 @@
+default:
+  connectionString: ${DATABASE_URL}
+  pgSchema: public
+  lockTimeout: 5000
+  statementTimeout: 30000
+
+environments:
+  staging:
+    connectionString: ${STAGING_DATABASE_URL}
+  production:
+    connectionString: ${PRODUCTION_DATABASE_URL}
+    lockTimeout: 3000
+    statementTimeout: 60000
